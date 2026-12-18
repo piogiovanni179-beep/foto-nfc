@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foto Casuale</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <img id="foto" alt="Caricamento...">
+  <script>
+    const url = "https://api.github.com/repos/piogiovanni179-beep/foto-nfc/contents/";
+    fetch(url)
+      .then(response => response.json())
+      .then(files => {
+        const images = files.filter(file => 
+          /\.(jpe?g|png|gif|webp|heic)$/i.test(file.name)
+        );
+        if (images.length > 0) {
+          const randomImage = images[Math.floor(Math.random() * images.length)];
+          document.getElementById("foto").src = randomImage.download_url;
+        }
+      });
+  </script>
+</body>
+</html>
